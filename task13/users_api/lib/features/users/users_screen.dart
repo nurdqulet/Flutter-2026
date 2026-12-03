@@ -10,6 +10,7 @@ import 'user.dart';
 import 'user_detail_screen.dart';
 import 'users_model.dart';
 import 'widgets/offline_banner.dart';
+import 'widgets/error_view.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -92,31 +93,6 @@ class LoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       const Center(child: CircularProgressIndicator());
-}
-
-class ErrorView extends StatelessWidget {
-  const ErrorView({super.key, required this.text, this.onRetry});
-
-  final String text;
-  final Future<void> Function()? onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.cloud_off, size: 48),
-          const SizedBox(height: 8),
-          Text(text),
-          if (onRetry != null) ...[
-            const SizedBox(height: 8),
-            FilledButton(onPressed: onRetry, child: const Text('Retry')),
-          ],
-        ],
-      ),
-    );
-  }
 }
 
 class UserList extends StatelessWidget {
