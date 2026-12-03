@@ -6,12 +6,11 @@ import '../profile/profile_screen.dart';
 import '../settings/settings_model.dart';
 import '../settings/settings_screen.dart';
 import 'new_user_screen.dart';
-import 'user.dart';
-import 'user_detail_screen.dart';
 import 'users_model.dart';
-import 'widgets/offline_banner.dart';
 import 'widgets/error_view.dart';
 import 'widgets/loading_view.dart';
+import 'widgets/offline_banner.dart';
+import 'widgets/user_list.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -85,36 +84,5 @@ class UsersScreen extends StatelessWidget {
         text: 'We could not read the answer',
       ),
     };
-  }
-}
-
-class UserList extends StatelessWidget {
-  const UserList({super.key, required this.users, required this.onRefresh});
-
-  final List<User> users;
-  final Future<void> Function() onRefresh;
-
-  @override
-  Widget build(BuildContext context) {
-    return RefreshIndicator(
-      onRefresh: onRefresh,
-      child: ListView.separated(
-        physics: const AlwaysScrollableScrollPhysics(),
-        itemCount: users.length,
-        separatorBuilder: (context, index) => const Divider(height: 1),
-        itemBuilder: (context, i) {
-          final u = users[i];
-          return ListTile(
-            title: Text(u.name),
-            subtitle: Text('${u.email} · ${u.address.city}'),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => UserDetailScreen(user: u),
-              ),
-            ),
-          );
-        },
-      ),
-    );
   }
 }
