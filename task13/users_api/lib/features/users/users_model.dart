@@ -20,6 +20,14 @@ class UsersModel extends ChangeNotifier {
   bool saving = false;
   ApiException? saveError;
 
+  /// The users of one city, or everyone when [city] is null.
+  List<User> inCity(String? city) => city == null
+      ? items
+      : [
+          for (final u in items)
+            if (u.address.city == city) u,
+        ];
+
   Future<void> load() async {
     loading = true;
     error = null;
