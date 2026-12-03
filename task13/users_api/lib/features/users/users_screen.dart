@@ -9,6 +9,7 @@ import 'new_user_screen.dart';
 import 'user.dart';
 import 'user_detail_screen.dart';
 import 'users_model.dart';
+import 'widgets/offline_banner.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -55,7 +56,7 @@ class UsersScreen extends StatelessWidget {
     return switch (m.error) {
       null => Column(
         children: [
-          if (m.fromCache) StaleBanner(onRetry: m.load),
+          if (m.fromCache) OfflineBanner(onRetry: m.load),
           Expanded(
             child: UserList(
               users: city == null
@@ -82,22 +83,6 @@ class UsersScreen extends StatelessWidget {
         text: 'We could not read the answer',
       ),
     };
-  }
-}
-
-/// Shown only when the list comes from the saved file.
-class StaleBanner extends StatelessWidget {
-  const StaleBanner({super.key, required this.onRetry});
-
-  final Future<void> Function() onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialBanner(
-      leading: const Icon(Icons.cloud_off),
-      content: const Text('Saved data · no connection'),
-      actions: [TextButton(onPressed: onRetry, child: const Text('Retry'))],
-    );
   }
 }
 
