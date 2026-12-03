@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../user.dart';
-import '../user_detail_screen.dart';
+import 'user_tile.dart';
 
+/// The list itself, with pull-to-refresh.
 class UserList extends StatelessWidget {
   const UserList({super.key, required this.users, required this.onRefresh});
 
@@ -17,18 +18,7 @@ class UserList extends StatelessWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         itemCount: users.length,
         separatorBuilder: (context, index) => const Divider(height: 1),
-        itemBuilder: (context, i) {
-          final u = users[i];
-          return ListTile(
-            title: Text(u.name),
-            subtitle: Text('${u.email} · ${u.address.city}'),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => UserDetailScreen(user: u),
-              ),
-            ),
-          );
-        },
+        itemBuilder: (context, i) => UserTile(user: users[i]),
       ),
     );
   }
