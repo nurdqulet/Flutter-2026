@@ -11,12 +11,15 @@ import 'api_exception.dart';
 
 /// The only place that talks to the network.
 /// Every failure leaves this class as an [ApiException].
+///
+/// [client] is optional so that main.dart never imports package:http;
+/// tests pass a MockClient from package:http/testing here.
 class ApiClient {
   ApiClient(
-    this._client,
     this._store, {
+    http.Client? client,
     this.host = 'jsonplaceholder.typicode.com',
-  });
+  }) : _client = client ?? http.Client();
 
   final http.Client _client;
   final SecureStore _store;

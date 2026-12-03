@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,7 +14,7 @@ import 'features/users/users_cache.dart';
 import 'features/users/users_model.dart';
 import 'features/users/users_screen.dart';
 
-// The composition root: the only file that says http.Client().
+// The composition root: the only place that builds the real dependencies.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized(); // before any plugin
 
@@ -27,7 +26,7 @@ Future<void> main() async {
   const store = SecureStore();
   final token = await store.readToken();
 
-  final api = ApiClient(http.Client(), store);
+  final api = ApiClient(store);
 
   runApp(
     MultiProvider(
