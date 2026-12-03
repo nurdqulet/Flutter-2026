@@ -9,6 +9,7 @@ import 'core/api/api_client.dart';
 import 'core/storage/secure_store.dart';
 import 'features/auth/auth_model.dart';
 import 'features/settings/settings_model.dart';
+// import 'features/users/fake_user_repository.dart'; // demo mode
 import 'features/users/http_user_repository.dart';
 import 'features/users/user_repository.dart';
 import 'features/users/users_cache.dart';
