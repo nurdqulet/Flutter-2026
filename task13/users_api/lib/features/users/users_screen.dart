@@ -1,24 +1,26 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/api/api_exception.dart';
 import '../profile/profile_screen.dart';
 import '../settings/settings_model.dart';
 import '../settings/settings_screen.dart';
 import 'new_user_screen.dart';
 import 'users_model.dart';
-import 'widgets/error_view.dart';
-import 'widgets/loading_view.dart';
-import 'widgets/offline_banner.dart';
-import 'widgets/user_list.dart';
+import 'widgets/users_body.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
 
+  void _open(BuildContext context, Widget screen) => unawaited(
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen)),
+  );
+
   @override
   Widget build(BuildContext context) {
     final m = context.watch<UsersModel>();
-    final city = context.watch<SettingsModel>().city;
+    final settings = context.watch<SettingsModel>();
     return Scaffold(
       appBar: AppBar(
         title: const Text('Users'),
@@ -26,63 +28,24 @@ class UsersScreen extends StatelessWidget {
           IconButton(
             tooltip: 'Profile',
             icon: const Icon(Icons.account_circle),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
-            ),
+            onPressed: () => _open(context, const ProfileScreen()),
           ),
           IconButton(
             tooltip: 'Settings',
             icon: const Icon(Icons.settings),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-            ),
+            onPressed: () => _open(context, const SettingsScreen()),
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const NewUserScreen())),
+        onPressed: () => _open(context, const NewUserScreen()),
         child: const Icon(Icons.add),
       ),
-      body: _body(m, city),
+      body: UsersBody(
+        model: m,
+        city: settings.city,
+        onClearCity: () => unawaited(settings.setCity(null)),
+      ),
     );
-  }
-
-  Widget _body(UsersModel m, String? city) {
-    // first load: a spinner. While refreshing, the list stays on screen.
-    if (m.loading && m.items.isEmpty) return const LoadingView();
-
-    // exhaustive: ApiException is sealed, so there is no default
-    return switch (m.error) {
-      null => Column(
-        children: [
-          if (m.fromCache) OfflineBanner(onRetry: m.load),
-          Expanded(
-            child: UserList(
-              users: city == null
-                  ? m.items
-                  : [
-                      for (final u in m.items)
-                        if (u.address.city == city) u,
-                    ],
-              onRefresh: m.load,
-            ),
-          ),
-        ],
-      ),
-      NoConnectionException() => ErrorView(text: 'Offline', onRetry: m.load),
-      NotFoundException() || UnauthorizedException() => ErrorView(
-        text: 'Not found or not allowed',
-        onRetry: m.load,
-      ),
-      ServerException(:final status) => ErrorView(
-        text: 'Server error $status',
-        onRetry: m.load,
-      ),
-      BadResponseException() => const ErrorView(
-        text: 'We could not read the answer',
-      ),
-    };
   }
 }
