@@ -25,4 +25,13 @@ void main() {
       expect(model.loading, isFalse);
     });
   });
+
+  test('inCity keeps only the users of that city', () async {
+    final model = UsersModel(FakeUserRepository());
+    await model.load();
+
+    final users = model.inCity('Wisokyburgh');
+
+    expect(users.map((u) => u.name), ['Ervin Howell']);
+  });
 }
