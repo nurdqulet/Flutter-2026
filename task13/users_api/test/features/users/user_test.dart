@@ -47,4 +47,11 @@ void main() {
       expect(() => User.fromJson(json), throwsA(isA<TypeError>()));
     });
   });
+
+  // Practice 13, Level 5: the planted bug from NOTES.md, reproduced.
+  test('Geo.fromJson: "lat" as a number is a TypeError', () {
+    final json = <String, dynamic>{'lat': -37.3159, 'lng': '81.1496'};
+
+    expect(() => Geo.fromJson(json), throwsA(isA<TypeError>()));
+  });
 }
