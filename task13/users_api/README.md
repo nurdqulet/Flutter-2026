@@ -1,17 +1,33 @@
-# users_api
+# users_api — Practice 13: Where Things Go
 
-A new Flutter project.
+The users app from Practices 11–12 (jsonplaceholder.typicode.com), reorganised
+feature-first, with every repository behind an interface, fakes for tests and a demo
+mode, and unit + widget tests. Notes for every level are in [NOTES.md](NOTES.md).
 
-## Getting Started
+```
+lib/core/       api client, exceptions, secure storage
+lib/features/   users, auth, settings, profile — each owns its model, screens, widgets
+test/           mirrors lib/; test/fakes/ holds the fakes
+tool/           check_layers.sh — the layer rule
+```
 
-This project is a starting point for a Flutter application.
+Run: `flutter pub get`, then `flutter run`. Demo mode without network: in
+`lib/main.dart` swap the `HttpUserRepository` line for the commented
+`FakeUserRepository()` line (and uncomment its import).
 
-A few resources to get you started if this is your first Flutter project:
+## Quality checklist
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```
+$ flutter analyze
+Analyzing users_api...
+No issues found! (ran in 14.2s)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+$ dart format .
+Formatted 36 files (0 changed) in 0.13 seconds.
+
+$ flutter test
+00:01 +11: All tests passed!
+
+$ bash tool/check_layers.sh
+(no output)
+```
