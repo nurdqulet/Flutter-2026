@@ -1,8 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The release manifest needs INTERNET; only debug/ declares it for us. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
 
     <application
-        android:label="users_api"
+        android:label="Users"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
