@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nurdaulet Zhaksylyk — CV</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1b1f24; font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 22pt; margin: 0; letter-spacing: -0.3px; }
+  .role { font-size: 12pt; color: #00796B; font-weight: 600; margin-top: 2px; }
+  .contacts { margin-top: 6px; color: #444; }
+  .contacts a { color: #444; text-decoration: none; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 1.2px; color: #00796B;
+       border-bottom: 1.5px solid #00796B; padding-bottom: 3px; margin: 18px 0 8px; }
+  .item { margin-bottom: 10px; }
+  .head { display: flex; justify-content: space-between; font-weight: 600; }
+  .muted { color: #555; font-weight: 400; }
+  ul { margin: 4px 0 0 18px; padding: 0; }
+  li { margin: 2px 0; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f1f3f4; padding: 0 3px; border-radius: 3px; }
+  .link { color: #00796B; text-decoration: none; font-weight: 400; }
+</style>
+</head>
+<body>
+  <h1>Nurdaulet Zhaksylyk</h1>
+  <div class="role">Flutter developer (junior)</div>
+  <div class="contacts">Almaty, Kazakhstan · <a href="https://github.com/nurdqulet">github.com/nurdqulet</a></div>
+
+  <h2>Education</h2>
+  <div class="item">
+    <div class="head"><span>Kazakh-British Technical University (KBTU)</span><span class="muted">expected 2028</span></div>
+    <div>B.Sc. in Information Systems · Mobile development with Flutter (2026)</div>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="item">
+    <div class="head"><span>Reading Tracker — Flutter</span><a class="link" href="https://github.com/nurdqulet/reading-tracker">github.com/nurdqulet/reading-tracker</a></div>
+    <ul>
+      <li>Client for two REST APIs: the Open Library catalogue and a MockAPI CRUD backend for the user's shelf (create / edit / delete with exact status checks).</li>
+      <li>Layers: <code>ApiClient</code> with a sealed <code>ApiException</code>, repository interfaces with HTTP and fake versions, one <code>ChangeNotifier</code> per feature (provider).</li>
+      <li>Offline cache with a timestamp ("saved 2 h ago"), JWT in secure storage, a validated form with a discard dialog, camera / gallery permissions.</li>
+      <li>47 unit and widget tests (MockClient, fakes); signed, obfuscated release APK; two GitHub Releases; every feature merged through a pull request.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><span>Users app — Flutter (course practices 11–14)</span><a class="link" href="https://github.com/nurdqulet/Flutter-2026">github.com/nurdqulet/Flutter-2026</a></div>
+    <ul>
+      <li>A REST client refactored into feature-first layers with fakes and MockClient tests.</li>
+      <li>Environments via <code>--dart-define-from-file</code>, custom icon and splash, release signed with my own upload key.</li>
+    </ul>
+  </div>
+
+  <h2>Skills</h2>
+  <div class="item">
+    <div><b>Mobile:</b> Flutter, Dart 3 (sealed classes, pattern matching), provider, Material 3, responsive layouts</div>
+    <div><b>Data:</b> REST with <code>http</code>, JSON models, shared_preferences, flutter_secure_storage, path_provider</div>
+    <div><b>Quality:</b> unit and widget tests, MockClient, fakes, <code>flutter analyze</code> with strict lints</div>
+    <div><b>Release &amp; tools:</b> Android signing, obfuscation, git and GitHub (branches, pull requests, releases), Postman</div>
+    <div><b>Learning:</b> CI with GitHub Actions, Riverpod / Bloc, iOS release</div>
+  </div>
+</body>
+</html>

@@ -1,9 +1,9 @@
-# Nurdaulet — Flutter developer (junior)
+# Nurdaulet Zhaksylyk — Flutter developer (junior)
 
-Almaty · [email] · github.com/nurdqulet · [LinkedIn]
+Almaty · github.com/nurdqulet
 
 ## Education
-**KBTU**, B.Sc. — [programme], expected [year]
+**Kazakh-British Technical University (KBTU)**, B.Sc. in Information Systems, expected 2028
 
 ## Projects
 **Reading Tracker — Flutter.** Multi-screen client for two REST APIs (Open

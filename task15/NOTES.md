@@ -9,8 +9,9 @@ Done in the repositories:
 - `reading-tracker` (Lab 2): a descriptive name, the starter README (two
   screenshots, run lines with USE_FAKES, five-line architecture, test count,
   team table), Decisions, and no keystore in history.
-- The release v1.0.1 with the arm64 APK: **TODO (you)**. It needs your
-  keystore (see Practice 14).
+- Releases v1.0.0 and v1.0.1 with the arm64 APK, signed with my upload key:
+  https://github.com/nurdqulet/reading-tracker/releases
+- Topics `flutter`, `dart`, `provider`, `rest-api`; the repo is public.
 
 **TODO (you):**
 - Profile: real name, photo, the bio "Flutter developer · KBTU · 2026".
@@ -29,8 +30,9 @@ The 90-second check of a classmate's profile, and the three sentences I told the
 
 ## Level 2 — CV
 
-Draft in `docs/cv.md` → export to one page `docs/cv.pdf` (or keep it
-private and put a link here). Fill in the email, LinkedIn and programme.
+Done: `docs/cv.pdf` (one page, built from `docs/cv.html`; text also in
+`docs/cv.md`). KBTU, B.Sc. Information Systems, expected 2028. No email on
+purpose: the CV is public, contact goes through GitHub.
 
 "What would you ask me first?" **TODO (you)**
 - A person who hires developers:
