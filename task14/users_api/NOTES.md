@@ -35,8 +35,18 @@ build command succeeds.
   `buildTypes.release` use `signingConfigs.getByName("release")` with
   `isMinifyEnabled = true`. The mistake to look for is `getByName("debug")`
   in the release block; it was there in the template.
-- `keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk`:
-  TODO (you): paste the output; it must show alias `upload`, not "Android Debug".
+- The signature check. `keytool -printcert -jarfile app-arm64-v8a-release.apk`
+  answers `Not a signed jar file`: with minSdk 24+, the APK has only the
+  v2/v3 signature, which is not a jar signature. `apksigner` from the
+  build-tools reads it:
+
+  ```
+  $ apksigner verify --print-certs releases/1.0.1+2/app-arm64-v8a-release.apk
+  Signer #1 certificate DN: CN=Nurdaulet Zhaksylyk, OU=Student, O=KBTU, L=Almaty, ST=Almaty, C=KZ
+  Signer #1 certificate SHA-256 digest: 851c4e49d3d39c047344e4a4ea9f61a8a143d2b8b729a679159de44b19756147
+  ```
+
+  That is my organisation and name, not "Android Debug".
 - **If I had committed the key and its passwords:** a classmate could sign
   their own APK as `kz.nurdaulet.users`, and phones would install it as an
   *update* of my app, reading its secure storage and settings. **Play App
@@ -90,7 +100,9 @@ build command succeeds.
 flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols --dart-define-from-file=env/prod.json
 ```
 
-- Sizes: `app-arm64-v8a-release.apk` = TODO MB vs `app-debug.apk` = TODO MB.
+- Sizes: `app-arm64-v8a-release.apk` = **17.1 MB** vs `app-debug.apk` = **155 MB**
+  (debug carries the JIT, all ABIs and no tree-shaking; release is AOT code
+  for one ABI, minified and obfuscated).
 - Archive: `releases/1.0.1+2/` = the arm64 APK + `symbols/` (gitignored,
   because symbols belong to one exact build).
 - **A crash without symbols** looks like
