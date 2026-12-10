@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.users_api"
+    namespace = "kz.nurdaulet.users"
     compileSdk = 37 // permission_handler_android requires SDK 37
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +15,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.users_api"
+        applicationId = "kz.nurdaulet.users"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
