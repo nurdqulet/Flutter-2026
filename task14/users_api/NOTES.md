@@ -1,3 +1,112 @@
+# Practice 14 — Ship It
+
+A release is a release when all fourteen boxes are ticked, not when the
+build command succeeds.
+
+## Level 1: identity and version
+
+- `applicationId = namespace = "kz.nurdaulet.users"` (reverse domain, lower
+  case, not `com.example`). `MainActivity.kt` moved to `kz/nurdaulet/users/`.
+- `minSdk`, `targetSdk`, `versionCode` and `versionName` are all `flutter.*`:
+  read from pubspec, never typed in Gradle.
+- **`version: 1.0.0+1`:** the left half, `1.0.0`, is the *version name* that
+  people read (store page, About screen); it follows semver. The right half,
+  `+1`, is the *build number* (`versionCode`) that the store reads; it must
+  go up on **every** upload, even when the name stays the same.
+- The About screen (Settings → About) shows
+  `Version ${info.version} (${info.buildNumber})`, the build mode, `Env.name`,
+  `Env.host` and a Licences tile (`showLicensePage`).
+- The experiment: bump pubspec to `1.0.1+2`, hot restart, and About shows
+  `1.0.1 (2)`, with one file edited. Breaking it on purpose: hard-code
+  `versionCode = 1` in Gradle and bump pubspec to `+3`. About still shows
+  `(1)`, and that is the "third upload rejected" from the lecture. Then put
+  `flutter.versionCode` back.
+
+## Level 2: a key you never commit
+
+- `.gitignore` got `*.jks`, `*.keystore`, `android/key.properties` and
+  `env/*.local.json` in its own commit, **before** the key existed.
+- The key: `keytool -genkey -v -keystore C:/Users/<me>/upload-keystore.jks
+  -keyalg RSA -keysize 2048 -validity 10000 -alias upload`, outside the
+  project. **Backup:** TODO (you): write *where* (for example a USB stick +
+  a private cloud folder), never the password.
+- `android/key.properties` (template: `android/key.properties.example`) is
+  loaded into `keystoreProperties`. `signingConfigs.create("release")` and
+  `buildTypes.release` use `signingConfigs.getByName("release")` with
+  `isMinifyEnabled = true`. The mistake to look for is `getByName("debug")`
+  in the release block; it was there in the template.
+- `keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk`:
+  TODO (you): paste the output; it must show alias `upload`, not "Android Debug".
+- **If I had committed the key and its passwords:** a classmate could sign
+  their own APK as `kz.nurdaulet.users`, and phones would install it as an
+  *update* of my app, reading its secure storage and settings. **Play App
+  Signing** changes this. The key in the repo is only an *upload* key;
+  Google re-signs with an app signing key it keeps, and a leaked upload key
+  can be reset by Google support.
+- **Scrubbing a file from history:**
+  `git filter-repo --path android/key.properties --invert-paths`
+  (or `git filter-branch --index-filter "git rm --cached --ignore-unmatch android/key.properties" -- --all`),
+  then `git push --force --all`. Then treat the key as leaked anyway:
+  generate a new one.
+
+## Level 3: environments
+
+- `lib/core/env.dart` is the only file with `fromEnvironment`
+  (`grep -rn fromEnvironment lib/` prints only it). `main.dart` picks
+  `Env.useFakes ? FakeUserRepository() : HttpUserRepository(ApiClient(store, host: Env.host), …)`.
+- `env/local.json` (`ENV=local`), `env/prod.json` (`ENV=prod`). The four
+  commands are in README.md.
+- **Developer host switch** (Settings, only `if (kDebugMode)`): it stores a
+  host in shared_preferences, and it is used on the next start.
+  *Why not `fromEnvironment`:* `--dart-define` values are compile-time
+  constants, baked in when the APK is built. A tester holding an installed
+  APK cannot change them; only a runtime value (prefs) can.
+  *Why never in release:* a user could point the app at any server, for
+  example one that collects their token. And `kDebugMode` is a constant, so
+  the release build does not even contain that tile.
+- The breaking experiment: `--dart-define=ENV=staging --dart-define=API_HOST=example.invalid`.
+  About shows `staging · example.invalid`, and the list shows the Offline
+  view (the host does not exist, so `SocketException` → `NoConnectionException`).
+  A release built **without** the env file uses the defaults; if the default
+  had been `10.0.2.2:8080`, the phone would see nothing, and About would
+  show why in one line.
+
+## Level 4: icon, splash, name
+
+- My icon is `assets/icon/icon.png` (1024², no alpha) plus
+  `icon_foreground.png` for the adaptive icon (background `#3949AB`).
+  Generated with `dart run flutter_launcher_icons`.
+- The splash is `assets/icon/splash.png`, plus `splash_android12.png`
+  (1152², icon inside the 768 circle). Generated with
+  `dart run flutter_native_splash:create`. The generated files are committed.
+- The name is "Users": `android:label` and `CFBundleDisplayName`.
+- `INTERNET` is in the **main** manifest. Only `src/debug/` had it, so a
+  release without it shows the Offline view instantly and forever (suspect
+  number two in the lecture's question 6).
+
+## Level 5: the release
+
+```
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols --dart-define-from-file=env/prod.json
+```
+
+- Sizes: `app-arm64-v8a-release.apk` = TODO MB vs `app-debug.apk` = TODO MB.
+- Archive: `releases/1.0.1+2/` = the arm64 APK + `symbols/` (gitignored,
+  because symbols belong to one exact build).
+- **A crash without symbols** looks like
+  `#00 abs 0x000000000071a3f4 virt 0x... _kDartIsolateSnapshotInstructions+0x2c3f4`:
+  addresses, no file names. The command that turns it back into names is
+  `flutter symbolize -i crash.txt -d releases/1.0.1+2/symbols/app.android-arm64.symbols`.
+- An `.aab` (`flutter build appbundle --release --dart-define-from-file=env/prod.json`)
+  is for the store, which builds per-device APKs from it. It cannot be
+  installed on a phone directly.
+- A real phone, from the file, over mobile data: TODO (you). Check the first
+  launch, an airplane-mode launch (offline list), Take photo with a denied
+  permission, rotation, and About = `1.0.1 (2) · release · prod`. Screenshots:
+  `screenshot_about_release.png`, `screenshot_release_page.png`.
+
+---
+
 # Practice 13 — Where Things Go
 
 Dependencies point down: screens watch models, models use repositories,
