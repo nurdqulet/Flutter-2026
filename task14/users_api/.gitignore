@@ -46,3 +46,12 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Signing: the upload key and its passwords never enter git
+*.jks
+*.keystore
+android/key.properties
+env/*.local.json
+
+# Release artefacts: APKs and debug symbols are archived per build, not committed
+/releases/
