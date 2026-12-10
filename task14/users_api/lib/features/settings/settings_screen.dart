@@ -1,11 +1,14 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../about/about_screen.dart';
 import '../auth/auth_model.dart';
 import '../users/users_model.dart';
 import 'settings_model.dart';
+import 'widgets/dev_host_tile.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -50,6 +53,16 @@ class SettingsScreen extends StatelessWidget {
               onChanged: (c) => unawaited(s.setCity(c)),
             ),
           ),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('About'),
+            onTap: () => unawaited(
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
+              ),
+            ),
+          ),
+          if (kDebugMode) const DevHostTile(), // never in a release build
           const Divider(),
           ListTile(
             leading: const Icon(Icons.logout),
