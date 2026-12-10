@@ -35,7 +35,7 @@ tool/           check_layers.sh — the layer rule
 
 - [x] applicationId reverse-domain and ours — `kz.nurdaulet.users`
 - [x] minSdk / targetSdk / versionCode / versionName from `flutter.*` — `build.gradle.kts`
-- [ ] version bumped at least once — `1.0.1+2` in pubspec (the bump commit)
+- [x] version bumped at least once — `1.0.1+2` in pubspec (the bump commit)
 - [x] `*.jks`, `*.keystore`, `android/key.properties` gitignored before the key existed — `.gitignore`
 - [ ] Release signed with my upload key — `keytool -printcert` in NOTES.md
 - [ ] Keystore backed up off this laptop — NOTES.md (where, not the password)
